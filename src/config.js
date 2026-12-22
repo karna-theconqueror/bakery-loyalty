@@ -45,7 +45,7 @@ const config = {
   DEFAULT_COUNTRY_CODE: (process.env.DEFAULT_COUNTRY_CODE || '91').replace(/\D/g, ''),
   SHOP_TIMEZONE: process.env.SHOP_TIMEZONE || 'Asia/Kolkata',
 
-  WHATSAPP_API_VERSION: process.env.WHATSAPP_API_VERSION || 'v21.0',
+  WHATSAPP_API_VERSION: process.env.WHATSAPP_API_VERSION || 'v23.0',
   WHATSAPP_ACCESS_TOKEN: process.env.WHATSAPP_ACCESS_TOKEN || '',
   WHATSAPP_PHONE_NUMBER_ID: process.env.WHATSAPP_PHONE_NUMBER_ID || '',
   WHATSAPP_APP_SECRET: process.env.WHATSAPP_APP_SECRET || '',

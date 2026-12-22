@@ -94,11 +94,11 @@ The daily check evaluates customers with `consent = 1` and `opted_out_at IS NULL
 1. **Facebook / Meta account** and a **Meta Business Suite** account for the bakery.
 2. **Business verification** in Business Manager (required for higher messaging limits; start with Tier 1 = 1,000 unique customers/24h, then verify to raise limits).
 3. A **dedicated business phone number** for WhatsApp (a SIM or landline you can verify by SMS/voice; it must not be in use by the normal WhatsApp Business app — or migrate that number to the Cloud API).
-4. Create an app at **[developers.facebook.com](https://developers.facebook.com/)** → **Create App → Business** → add the **WhatsApp** product.
+4. Create an app at **[developers.facebook.com](https://developers.facebook.com/)** → **My Apps → Create App → "Connect with customers through WhatsApp"**. (Official step-by-step guide: https://developers.facebook.com/docs/whatsapp/cloud-api/get-started — start from that page or the homepage, as Meta's deep links like `/apps` can redirect.)
 5. In **WhatsApp → API Setup**, link your Business Manager and phone number. Copy:
    - **Phone Number ID** → `WHATSAPP_PHONE_NUMBER_ID`
    - **WhatsApp Business Account ID** (for reference in Business Manager)
-6. **System User Access Token** (permanent, does not expire): Business Settings → **System Users** → Add (Admin) → **Generate Token** → select your app → tick `whatsapp_business_messaging` and `whatsapp_business_management` → copy once → `WHATSAPP_ACCESS_TOKEN`.
+6. **System User Access Token** (long-lived; Meta currently issues 60-day tokens, or non-expiring for some Business portfolios): open **https://business.facebook.com/** → select your Business → **Business settings** → **System Users** → **Add** → **Assign Assets** (App: *Manage app / Full control*; WhatsApp account: *Manage WhatsApp Business accounts / Full control*) → **Generate token** → tick `business_management`, `whatsapp_business_messaging` and `whatsapp_business_management` → copy once → `WHATSAPP_ACCESS_TOKEN`. For a quick first test, the temporary **"Generate access token"** button in **API Setup** also works (short-lived).
 7. **App Secret**: App Settings → Basic → App Secret → `WHATSAPP_APP_SECRET`.
 8. **Webhook** (App Dashboard → WhatsApp → Configuration):
    - Callback URL: `https://bakery.example.com/webhook/whatsapp`
@@ -221,6 +221,8 @@ npm test
 ```
 
 Tests cover: phone normalisation, sign-up (consent on/off), duplicate sign-up, one-visit-per-day check-in, stats, filters, Excel export validity, campaigns/dedupe/reset/STOP, webhook signature verification and delivery status updates.
+
+Quick live test without waiting for template approval: add your own number under **API Setup → To**, set `WHATSAPP_TEMPLATE_WELCOME=hello_world` (Meta's pre-approved variable-free test template) and put your token + Phone Number ID in `.env`, then restart — registering with consent ticked sends a real "Hello World" message to your WhatsApp. Switch back to `welcome_message` once your custom template is approved.
 
 Manual smoke test without Meta approval:
 1. `npm run setup` → `npm start`

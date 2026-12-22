@@ -92,12 +92,9 @@ async function sendTemplate(db, customer, { templateKey, templateName, parameter
         template: {
           name: templateName,
           language: { code: 'en' },
-          components: [
-            {
-              type: 'body',
-              parameters: parameters.map((text) => ({ type: 'text', text: String(text) })),
-            },
-          ],
+          ...(parameters.length
+            ? { components: [{ type: 'body', parameters: parameters.map((text) => ({ type: 'text', text: String(text) })) }] }
+            : {}),
         },
       }),
     });
@@ -125,10 +122,12 @@ async function sendTemplate(db, customer, { templateKey, templateName, parameter
 
 async function sendWelcome(db, customer) {
   const settings = getSettings(db);
+  // Meta's pre-approved "hello_world" test template has no variables.
+  const isHelloWorld = config.TEMPLATES.welcome === 'hello_world';
   return sendTemplate(db, customer, {
     templateKey: 'welcome',
     templateName: config.TEMPLATES.welcome,
-    parameters: [firstName(customer.name), settings.bakery_name, settings.welcome_message],
+    parameters: isHelloWorld ? [] : [firstName(customer.name), settings.bakery_name, settings.welcome_message],
     dedupeKey: `welcome:${customer.id}`,
   });
 }
