@@ -8,6 +8,7 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "setup": "node src/setup.js",
+    "qr": "node src/make-qr.js",
     "daily": "node src/run-daily.js",
     "backup": "node src/backup.js",
     "test": "node --test test/*.test.js"
