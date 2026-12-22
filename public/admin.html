@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F3EC">
+  <title>{{BAKERY_NAME}} · Owner dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-body">
+  <!-- LOGIN -->
+  <main id="login-view" class="login-wrap" hidden>
+    <div class="card login-card">
+      <h1>{{BAKERY_NAME}}</h1>
+      <p class="intro">Private owner dashboard. Enter your password to continue.</p>
+      <div id="login-error" class="form-message error" role="alert" hidden></div>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="owner-password">Password</label>
+          <input id="owner-password" type="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" id="login-submit">Sign in</button>
+      </form>
+      <p style="margin:16px 0 0;text-align:center;font-size:0.8rem;">
+        <a href="/">Back to customer page</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- DASHBOARD -->
+  <div id="app-view" hidden>
+    <header class="admin-topbar">
+      <div class="admin-topbar-inner">
+        <div class="topbar-brand">{{BAKERY_NAME}} · Owner</div>
+        <div class="topbar-right">
+          <a href="/qr" class="btn btn-secondary btn-sm">Counter QR</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="logout-btn">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-shell">
+      <div id="mode-notice" class="notice info" hidden></div>
+      <div id="dashboard-alert" class="form-message" role="status" aria-live="polite" hidden></div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Dashboard sections">
+        <button type="button" class="nav-tab active" data-tab="overview">Overview</button>
+        <button type="button" class="nav-tab" data-tab="customers">Customers</button>
+        <button type="button" class="nav-tab" data-tab="messages">Message history</button>
+        <button type="button" class="nav-tab" data-tab="settings">Messages &amp; offers</button>
+        <button type="button" class="nav-tab" data-tab="qr">QR code</button>
+      </nav>
+
+      <!-- OVERVIEW -->
+      <section class="admin-section" id="tab-overview">
+        <div class="section-head">
+          <h2>Overview</h2>
+          <p id="overview-date"></p>
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="panel-card">
+          <h3>New vs returning visits</h3>
+          <div class="breakdown-grid" id="breakdown-grid"></div>
+        </div>
+        <div class="panel-card">
+          <h3>Message deliverability</h3>
+          <div class="stats-grid" id="message-stats" style="margin-bottom:0"></div>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section class="admin-section" id="tab-customers" hidden>
+        <div class="section-head">
+          <h2>Customers</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="export-btn">Export Excel (.xlsx)</button>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="customer-search" class="search-input field" style="margin:0;min-height:44px" placeholder="Search by name, number or birth date…">
+          <select id="customer-sort" aria-label="Sort customers">
+            <option value="recent">Newest first</option>
+            <option value="visits">Most visits</option>
+            <option value="name">Name A–Z</option>
+            <option value="last_visit">Most recent visit</option>
+          </select>
+        </div>
+        <div class="chip-row" role="group" aria-label="Customer filters">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="inactive">Inactive</button>
+          <button type="button" class="chip" data-filter="birthdays">Upcoming birthdays</button>
+          <button type="button" class="chip" data-filter="no_consent">No consent</button>
+          <button type="button" class="chip" data-filter="stopped">Stopped (STOP)</button>
+        </div>
+        <p class="hint" id="customer-count" style="margin-bottom:10px"></p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>WhatsApp</th>
+                <th>Birth date</th>
+                <th>First visit</th>
+                <th>Last visit</th>
+                <th>Visits</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="customers-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MESSAGES -->
+      <section class="admin-section" id="tab-messages" hidden>
+        <div class="section-head">
+          <h2>Message history</h2>
+          <button type="button" class="btn btn-secondary btn-sm" id="refresh-messages">Refresh</button>
+        </div>
+        <div class="chip-row" role="group" aria-label="Message status filters">
+          <button type="button" class="chip active" data-msg-status="all">All</button>
+          <button type="button" class="chip" data-msg-status="sent">Sent</button>
+          <button type="button" class="chip" data-msg-status="delivered">Delivered</button>
+          <button type="button" class="chip" data-msg-status="failed">Failed</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="messages-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="admin-section" id="tab-settings" hidden>
+        <div class="section-head">
+          <h2>Messages, offers &amp; timing</h2>
+        </div>
+        <div id="settings-notice" class="notice" hidden></div>
+        <form id="settings-form" class="panel-card">
+          <div class="settings-grid">
+            <div class="settings-group-title">Business &amp; timing</div>
+            <div class="field">
+              <label for="set-bakery_name">Bakery name</label>
+              <input id="set-bakery_name" name="bakery_name" required maxlength="400">
+            </div>
+            <div class="field">
+              <label for="set-shop_timezone">Shop time zone</label>
+              <input id="set-shop_timezone" name="shop_timezone" required placeholder="Asia/Kolkata">
+              <span class="hint">Used for "today", visit days and birthday checks. e.g. Asia/Kolkata, Europe/London, America/New_York.</span>
+            </div>
+            <div class="field">
+              <label for="set-inactive_days_1">Days without a visit → first offer</label>
+              <input id="set-inactive_days_1" name="inactive_days_1" type="number" min="1" max="365" required>
+            </div>
+            <div class="field">
+              <label for="set-inactive_days_2">Days without a visit → "We miss you"</label>
+              <input id="set-inactive_days_2" name="inactive_days_2" type="number" min="2" max="730" required>
+            </div>
+            <div class="field">
+              <label for="set-birthday_days_ahead">Upcoming birthday filter (days ahead)</label>
+              <input id="set-birthday_days_ahead" name="birthday_days_ahead" type="number" min="1" max="365" required>
+            </div>
+
+            <div class="settings-group-title">Welcome message</div>
+            <div class="field" style="grid-column:1/-1">
+              <label for="set-welcome_message">Welcome text (template variable)</label>
+              <textarea id="set-welcome_message" name="welcome_message" maxlength="400"></textarea>
+            </div>
+
+            <div class="settings-group-title">Birthday wish &amp; offer</div>
+            <div class="field">
+              <label for="set-birthday_offer">Offer details</label>
+              <textarea id="set-birthday_offer" name="birthday_offer" maxlength="400"></textarea>
+              <span class="hint">e.g. "a complimentary pastry with any purchase"</span>
+            </div>
+            <div class="field">
+              <label for="set-birthday_message">Birthday message text</label>
+              <textarea id="set-birthday_message" name="birthday_message" maxlength="400"></textarea>
+            </div>
+
+            <div class="settings-group-title">Inactive customer offers</div>
+            <div class="field">
+              <label for="set-inactive_offer">Offer details (first nudge)</label>
+              <textarea id="set-inactive_offer" name="inactive_offer" maxlength="400"></textarea>
+            </div>
+            <div class="field">
+              <label for="set-inactive_message_1">First nudge message text</label>
+              <textarea id="set-inactive_message_1" name="inactive_message_1" maxlength="400"></textarea>
+            </div>
+            <div class="field">
+              <label for="set-inactive_message_2">"We miss you" message text</label>
+              <textarea id="set-inactive_message_2" name="inactive_message_2" maxlength="400"></textarea>
+            </div>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button type="submit" class="btn btn-primary" id="settings-submit" style="width:auto">Save changes</button>
+            <button type="button" class="btn btn-secondary" id="run-daily-btn" style="width:auto">Run daily check now</button>
+          </div>
+        </form>
+        <div class="panel-card">
+          <h3>Approved template names in use</h3>
+          <p class="hint" style="margin-bottom:10px">These come from your <code>.env</code>. The fixed wording lives in Meta; the text and offer fields above fill the approved template variables.</p>
+          <ul id="template-list" class="hint" style="padding-left:18px;margin:0"></ul>
+        </div>
+      </section>
+
+      <!-- QR -->
+      <section class="admin-section" id="tab-qr" hidden>
+        <div class="section-head">
+          <h2>Counter QR code</h2>
+          <p>Print and place at the counter</p>
+        </div>
+        <div class="panel-card" style="text-align:center;">
+          <p style="margin-top:0;color:var(--ink-soft)">Customers scan this to sign up (once) or check in (phone number only).</p>
+          <a href="/qr" class="btn btn-primary" style="width:auto">Open printable QR card</a>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

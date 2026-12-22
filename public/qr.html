@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printable QR · {{BAKERY_NAME}}</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>body.qr-page { background: #EFE9E1; }</style>
+</head>
+<body class="qr-page">
+  <div class="qr-toolbar no-print">
+    <strong style="font-family: var(--font-display);">{{BAKERY_NAME}} · Counter QR</strong>
+    <div style="display:flex;gap:8px;">
+      <a class="btn btn-secondary btn-sm" href="/admin">Dashboard</a>
+      <a class="btn btn-secondary btn-sm" href="{{QR_PNG}}" download="bakery-counter-qr.png">Download PNG</a>
+      <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Print QR card</button>
+    </div>
+  </div>
+
+  <div class="qr-card">
+    <div>
+      <h1>{{BAKERY_NAME}}</h1>
+      <p class="qr-subtitle">Scan to join or log your visit</p>
+    </div>
+    <div class="qr-image" role="img" aria-label="QR code linking to {{QR_URL}}">{{QR_SVG}}</div>
+    <p class="qr-steps">
+      <strong>New here?</strong> Fill in your details once.<br>
+      <strong>Visiting again?</strong> Just enter your phone number.
+    </p>
+    <div>
+      <div class="qr-url">{{QR_URL}}</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF6EE">
+  <title>{{BAKERY_NAME}} · Welcome</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="customer-page">
+  <main class="customer-shell">
+    <header class="brand-header">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" width="46" height="46">
+          <path d="M12 40c0-11 9-20 20-20s20 9 20 20c0 4-3 7-7 7H19c-4 0-7-3-7-7Z" fill="#E8A85A" stroke="#3B2418" stroke-width="2.5"/>
+          <path d="M20 31c3-4 7-6 12-6s9 2 12 6" stroke="#3B2418" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M24 22c1-3 3-5 5-6M32 20c1-3 3-5 5-6M40 22c1-3 3-5 5-6" stroke="#3B2418" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>{{BAKERY_NAME}}</h1>
+      <p class="brand-sub">Freshly baked, always welcome.</p>
+    </header>
+
+    <section class="card" aria-label="Check in or sign up">
+      <div class="tab-switch" role="tablist" aria-label="Choose an option">
+        <button type="button" class="tab-btn active" id="tab-signup" role="tab" aria-selected="true" aria-controls="panel-signup">New here? Join</button>
+        <button type="button" class="tab-btn" id="tab-returning" role="tab" aria-selected="false" aria-controls="panel-returning">Returning · Check in</button>
+      </div>
+
+      <div id="form-message" class="form-message" role="status" aria-live="polite" hidden></div>
+
+      <!-- SIGN UP -->
+      <form id="signup-form" class="panel" role="tabpanel" aria-labelledby="tab-signup" novalidate>
+        <p class="intro">Join our little family and get birthday treats &amp; special offers on WhatsApp.</p>
+
+        <div class="field">
+          <label for="signup-name">Your name</label>
+          <input id="signup-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="e.g. Ananya Rao">
+        </div>
+
+        <div class="field">
+          <label for="signup-phone">WhatsApp number</label>
+          <input id="signup-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="{{PHONE_PLACEHOLDER}}">
+          <span class="hint">We'll use this number to send your welcome message and offers.</span>
+        </div>
+
+        <div class="field">
+          <label for="signup-birthdate">Birth date</label>
+          <input id="signup-birthdate" name="birthDate" type="date" autocomplete="bday" max="{{TODAY}}" required>
+          <span class="hint">So we can wish you a happy birthday with a treat.</span>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="signup-consent" name="consent" type="checkbox">
+          <span>I agree to receive greetings and offers on WhatsApp.</span>
+        </label>
+        <span class="hint consent-hint">Leave unticked if you don't want messages. You can reply STOP anytime.</span>
+
+        <button type="submit" class="btn btn-primary" id="signup-submit">Join &amp; check in</button>
+      </form>
+
+      <!-- RETURNING CHECK-IN -->
+      <form id="returning-form" class="panel" role="tabpanel" aria-labelledby="tab-returning" hidden novalidate>
+        <p class="intro">Already with us? Enter your WhatsApp number to log today's visit.</p>
+
+        <div class="field">
+          <label for="returning-phone">WhatsApp number</label>
+          <input id="returning-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="{{PHONE_PLACEHOLDER}}">
+          <span class="hint">One visit is counted per day.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="returning-submit">Log my visit</button>
+        <button type="button" class="btn btn-link" id="go-signup">New here? Sign up instead</button>
+      </form>
+    </section>
+
+    <footer class="customer-footer">
+      <p>Your details are kept private and used only by {{BAKERY_NAME}}.</p>
+      <a href="/admin" class="owner-link">Owner login</a>
+    </footer>
+  </main>
+  <script src="/js/checkin.js" defer></script>
+</body>
+</html>
